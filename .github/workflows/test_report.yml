@@ -24,9 +24,14 @@ on:
     types:
       - completed
 
+permissions:
+  actions: read
+  contents: read
+  checks: write
+
 jobs:
   test_report:
-    if: github.event.workflow_run.conclusion != 'skipped'
+    if: github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'master' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     steps:
     - name: Download test results to report
